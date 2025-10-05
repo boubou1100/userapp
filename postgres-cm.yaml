@@ -1,0 +1,20 @@
+# k8s-manifests/postgres/postgres-configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: postgres-config
+  namespace: user-app
+  labels:
+    app: user-management
+    component: database
+data:
+  POSTGRES_DB: "userdb"
+  # PostgreSQL 17 optimisations
+  POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C"
+  # Configuration pour de meilleures performances
+  shared_preload_libraries: "pg_stat_statements"
+  max_connections: "100"
+  shared_buffers: "128MB"
+  effective_cache_size: "256MB"
+  work_mem: "4MB"
+  maintenance_work_mem: "64MB"

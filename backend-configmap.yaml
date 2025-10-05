@@ -1,0 +1,15 @@
+# k8s-manifests/backend/backend-configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: backend-config
+  namespace: user-app
+  labels:
+    app: user-management
+    component: backend
+data:
+  DB_HOST: "postgres-service"
+  DB_PORT: "5432"
+  DB_NAME: "userdb"
+  DB_USER: "postgres"
+  PORT: "3000"
